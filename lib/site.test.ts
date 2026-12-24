@@ -158,19 +158,28 @@ describe("siteRobots", () => {
   const robots = siteRobots(ORIGIN);
   const rules = Array.isArray(robots.rules) ? robots.rules : [robots.rules];
 
-  it("never disallows anything", () => {
-    expect(rules.length).toBeGreaterThan(0);
-    for (const rule of rules) {
-      expect(rule).not.toHaveProperty("disallow");
-    }
+  const agentsWhere = (matches: (rule: (typeof rules)[number]) => boolean) =>
+    rules.filter(matches).flatMap((rule) => rule.userAgent);
+
+  it("blocks every AI training crawler from the whole site", () => {
+    const blocked = agentsWhere((rule) => rule.disallow === "/");
+
+    expect(blocked).toEqual(AI_TRAINING_CRAWLERS);
   });
 
-  it("allows every AI training and search crawler", () => {
-    const allowed = rules.filter((rule) => rule.allow === "/").flatMap((rule) => rule.userAgent);
+  it("allows search engines and every AI search crawler", () => {
+    const allowed = agentsWhere((rule) => rule.allow === "/");
 
-    expect(allowed).toEqual(
-      expect.arrayContaining([...AI_TRAINING_CRAWLERS, ...AI_SEARCH_CRAWLERS]),
-    );
+    expect(allowed).toEqual(["*", ...AI_SEARCH_CRAWLERS]);
+  });
+
+  it("never blocks a page from the general or AI search crawlers", () => {
+    const blocked = agentsWhere((rule) => rule.disallow !== undefined);
+
+    expect(blocked).not.toContain("*");
+    for (const crawler of AI_SEARCH_CRAWLERS) {
+      expect(blocked).not.toContain(crawler);
+    }
   });
 
   it("points at the absolute sitemap URL", () => {

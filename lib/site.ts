@@ -79,7 +79,13 @@ const LLMS_SUMMARY =
 const LLMS_DETAILS =
   "It runs entirely in the browser. Training data is stored in the device's localStorage: there is no account, no server-side storage and no public API, so every page except the plan shows only the visiting device's own data.";
 
-export const AI_TRAINING_CRAWLERS = ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"];
+export const AI_TRAINING_CRAWLERS = [
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "CCBot",
+];
 
 export const AI_SEARCH_CRAWLERS = [
   "OAI-SearchBot",
@@ -147,7 +153,7 @@ export function siteRobots(origin: URL): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
-      { userAgent: AI_TRAINING_CRAWLERS, allow: "/" },
+      { userAgent: AI_TRAINING_CRAWLERS, disallow: "/" },
       { userAgent: AI_SEARCH_CRAWLERS, allow: "/" },
     ],
     sitemap: new URL("/sitemap.xml", origin).href,
