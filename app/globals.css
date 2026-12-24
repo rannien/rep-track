@@ -72,6 +72,18 @@
       transform: translateX(2px) rotate(6deg);
     }
   }
+
+  --animate-tree-sway: tree-sway 2.4s ease-in-out 2;
+
+  @keyframes tree-sway {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
 }
 
 :root {
@@ -107,6 +119,7 @@
   --radius: 0.625rem;
   --halloween-glow: oklch(0.72 0.17 50 / 0.14);
   --thanksgiving-glow: oklch(0.78 0.13 75 / 0.16);
+  --christmas-glow: oklch(0.75 0.12 150 / 0.16);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -149,6 +162,7 @@
   --chart-7: #9887ef;
   --halloween-glow: oklch(0.62 0.17 45 / 0.16);
   --thanksgiving-glow: oklch(0.6 0.12 65 / 0.16);
+  --christmas-glow: oklch(0.55 0.12 150 / 0.16);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
@@ -200,8 +214,10 @@
 /* Unlayered so it beats utilities; stamped by components/season-stamp.tsx. */
 html:not([data-season="halloween"]) [data-season-only="halloween"],
 html:not([data-season="thanksgiving"]) [data-season-only="thanksgiving"],
+html:not([data-season="christmas"]) [data-season-only="christmas"],
 html[data-season="halloween"] [data-season-hide~="halloween"],
-html[data-season="thanksgiving"] [data-season-hide~="thanksgiving"] {
+html[data-season="thanksgiving"] [data-season-hide~="thanksgiving"],
+html[data-season="christmas"] [data-season-hide~="christmas"] {
   display: none;
 }
 
@@ -218,6 +234,15 @@ html[data-season="thanksgiving"] body {
   background-image: radial-gradient(
     ellipse 90% 28rem at 50% -6rem,
     var(--thanksgiving-glow),
+    transparent
+  );
+  background-repeat: no-repeat;
+}
+
+html[data-season="christmas"] body {
+  background-image: radial-gradient(
+    ellipse 90% 28rem at 50% -6rem,
+    var(--christmas-glow),
     transparent
   );
   background-repeat: no-repeat;

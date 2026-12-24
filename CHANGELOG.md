@@ -22,6 +22,9 @@ Notable user-facing changes to Rep Track. Dates are release days on `main`.
   bodyweight sets. Walking Lunges, Seated Arnold Press, Overhead Triceps Extension and Hammer
   Curls share their history, records and "last time" with the Dumbbell Hybrid plan. The new
   exercises are in the WWWorkout catalogue too.
+- **A Christmas decoration in December**: a swaying tree by the plan title, a gift in the
+  footer, and a soft pine-green glow at the top of the page. It sits still when your device asks
+  for reduced motion.
 
 ### Changed
 
