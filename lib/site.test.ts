@@ -220,7 +220,7 @@ describe("siteLlmsTxt", () => {
       expect(links.filter((line) => line === linkLine(path))).toHaveLength(1);
     }
     for (const [, url] of text.matchAll(/\]\((.*?)\)/g)) {
-      expect(url.startsWith("https://example.com")).toBe(true);
+      expect(new URL(url).origin).toBe(ORIGIN.origin);
     }
   });
 });
