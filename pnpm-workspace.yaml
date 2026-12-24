@@ -18,6 +18,8 @@ allowBuilds:
 #   baseline-browser-mapping >=2.11.0 — GHSA-w5vr-8v7q-w6rv (process termination)
 #   tinypool >=2.1.2 — GHSA-85c8-ppgw-ccpr line (prototype pollution → RCE), via oxfmt
 #   vite ^7.3.7 — GHSA-587h-7wmj-h5pm line (dev-server file reads), via vitest
+#   es-toolkit ^1.53.1 — GHSA-mc5p-3gj7-h877 (template code injection), via recharts
+#   semver ^7.8.6 — GHSA-rfgr-cjwv-66j6 (range-parsing ReDoS), via next's sharp
 overrides:
   postcss: ">=8.5.25"
   sharp: ">=0.35.5"
@@ -25,3 +27,5 @@ overrides:
   baseline-browser-mapping: ">=2.11.0"
   tinypool: ">=2.1.2"
   vite: "^7.3.7"
+  es-toolkit: "^1.53.1"
+  semver: "^7.8.6"
