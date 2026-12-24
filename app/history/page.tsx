@@ -1,6 +1,9 @@
 import { DataControls } from "@/components/data-controls";
 import { PageNav } from "@/components/page-nav";
 import { SessionHistory } from "@/components/session-history";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/history");
 
 export default function HistoryPage() {
   return (

@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { PageNav } from "@/components/page-nav";
 import { Planner, PlannerSkeleton } from "@/components/planner";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/planner");
 
 export default function PlannerPage() {
   return (

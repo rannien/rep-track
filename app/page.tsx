@@ -5,13 +5,21 @@ import { LoggingDateProvider } from "@/components/logging-date-provider";
 import { PageNav } from "@/components/page-nav";
 import { PlanPanels } from "@/components/plan-panels";
 import { PlanView } from "@/components/plan-view";
+import { generatePageMetadata, homeJsonLd } from "@/lib/site";
+import { SITE } from "@/lib/site-config";
 import { Dumbbell, Ghost } from "lucide-react";
+
+export const generateMetadata = generatePageMetadata("/");
 
 export default async function Page() {
   const plans = await getPlans();
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeJsonLd(SITE.origin) }}
+      />
       <header className="mb-6 flex flex-col gap-3 sm:mb-10">
         <div className="flex items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">

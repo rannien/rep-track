@@ -4,6 +4,9 @@ import { PlanSettings } from "@/components/plan-settings";
 import { RestTimerSettings } from "@/components/rest-timer-settings";
 import { ThemeSettings } from "@/components/theme-settings";
 import { UnitSettings } from "@/components/unit-settings";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/settings");
 
 export default function SettingsPage() {
   return (

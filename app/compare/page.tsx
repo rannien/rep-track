@@ -1,5 +1,8 @@
 import { CompareView } from "@/components/compare-view";
 import { PageNav } from "@/components/page-nav";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/compare");
 
 export default function ComparePage() {
   return (

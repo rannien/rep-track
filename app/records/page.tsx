@@ -1,5 +1,8 @@
 import { PageNav } from "@/components/page-nav";
 import { PrBoard } from "@/components/pr-board";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/records");
 
 export default function RecordsPage() {
   return (

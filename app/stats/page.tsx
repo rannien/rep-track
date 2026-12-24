@@ -2,6 +2,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { PageNav } from "@/components/page-nav";
 import { SessionStats, SessionStatsSkeleton } from "@/components/session-stats";
+import { generatePageMetadata } from "@/lib/site";
+
+export const generateMetadata = generatePageMetadata("/stats");
 
 export default function StatsPage() {
   return (
