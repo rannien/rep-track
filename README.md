@@ -48,6 +48,20 @@ a trust boundary — stored payloads are runtime-validated on load). The only se
 fetching exercise metadata from the WWWorkout catalogue, revalidated hourly (ISR); set
 `WWWORKOUT_URL` to point at another catalogue instance (default `https://wwworkout.vercel.app`).
 
+Search and link-preview metadata is built from one page registry in [lib/site.ts](lib/site.ts):
+per-page titles, canonical URLs, Open Graph, `robots.txt`, `sitemap.xml`, `/llms.txt` and the home
+page's JSON-LD. Only `/` is indexable; the other pages render device-local data and send `noindex`.
+Two build-time environment variables configure it, and an invalid value fails the build:
+
+| Variable         | Default                            | Purpose                                                             |
+| ---------------- | ---------------------------------- | ------------------------------------------------------------------- |
+| `SITE_URL`       | `https://rep-track-ten.vercel.app` | bare https origin for canonical, Open Graph and sitemap URLs        |
+| `SITE_INDEXABLE` | `true`                             | `false` sends `noindex, nofollow` site-wide (staging / self-hosted) |
+
+Vercel answers preview deployment URLs with `X-Robots-Tag: noindex`, but not a preview served
+from a custom domain (`staging.example.com`) — set `SITE_INDEXABLE=false` there and on any
+non-Vercel staging host.
+
 ## Getting started
 
 ```bash

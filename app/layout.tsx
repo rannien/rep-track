@@ -11,6 +11,8 @@ import { UnitProvider } from "@/components/unit-provider";
 import { getCatalog, getPlans } from "@/lib/catalog-source";
 import { splashStartupImages } from "@/lib/splash";
 import { DEFAULT_PLAN_ID, PLAN_INIT_SCRIPT } from "@/lib/plans";
+import { SITE_NAME, SITE_PAGES } from "@/lib/site";
+import { SITE } from "@/lib/site-config";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -21,9 +23,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rep Track",
-  description:
-    "Track your training days — log every set with weight and reps, and see what you lifted last time.",
+  metadataBase: SITE.origin,
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_PAGES["/"].description,
+  robots: { index: SITE.indexable, follow: SITE.indexable },
   generator: "v0.app",
   icons: {
     // The icon carries its own solid indigo tile, so one set works for both
