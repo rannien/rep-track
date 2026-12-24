@@ -127,11 +127,11 @@ describe("distinctDays", () => {
 });
 
 describe("dayLegend", () => {
-  it("colors days by their position in the day list, in palette order", () => {
+  it("colors days by their position in the day list, in the validated slot order", () => {
     expect(dayLegend(itemsFor(dayA, dayB, otherPlanDay), known)).toEqual([
       { ...dayA, color: "var(--chart-1)" },
       { ...dayB, color: "var(--chart-2)" },
-      { ...otherPlanDay, color: "var(--chart-4)" },
+      { ...otherPlanDay, color: "var(--chart-7)" },
     ]);
   });
 
@@ -140,7 +140,7 @@ describe("dayLegend", () => {
     // sessions are in view, so a date filter can't recolor the chart.
     expect(dayLegend(itemsFor(dayB), known)).toEqual([{ ...dayB, color: "var(--chart-2)" }]);
     expect(dayLegend(itemsFor(otherPlanDay), known)).toEqual([
-      { ...otherPlanDay, color: "var(--chart-4)" },
+      { ...otherPlanDay, color: "var(--chart-7)" },
     ]);
   });
 
@@ -159,17 +159,19 @@ describe("dayLegend", () => {
     }
   });
 
-  it("gives all four known days their own hue — the two shipped plans' full day count", () => {
-    const fourth = { id: "day-fourth", label: "Fourth" };
-    const colors = dayLegend(itemsFor(...known, fourth), [...known, fourth]).map((d) => d.color);
+  it("gives all six known days their own hue — the three shipped plans' full day count", () => {
+    const six = Array.from({ length: 6 }, (_, i) => ({ id: `day-${i}`, label: `Day ${i}` }));
+    const colors = dayLegend(itemsFor(...six), six).map((d) => d.color);
 
     expect(colors).toEqual([
       "var(--chart-1)",
       "var(--chart-2)",
+      "var(--chart-7)",
       "var(--chart-4)",
       "var(--chart-5)",
+      "var(--chart-6)",
     ]);
-    expect(new Set(colors).size).toBe(4);
+    expect(new Set(colors).size).toBe(6);
   });
 
   it("reads a day no plan knows as neutral, not as another series", () => {
@@ -181,11 +183,10 @@ describe("dayLegend", () => {
   });
 
   it("falls back to the neutral once the palette is exhausted", () => {
-    // Documents the third-plan tipping point rather than failing silently.
-    const many = Array.from({ length: 6 }, (_, i) => ({ id: `day-${i}`, label: `Day ${i}` }));
+    const many = Array.from({ length: 8 }, (_, i) => ({ id: `day-${i}`, label: `Day ${i}` }));
     const colors = dayLegend(itemsFor(...many), many).map((d) => d.color);
 
-    expect(colors.slice(4)).toEqual(["var(--muted-foreground)", "var(--muted-foreground)"]);
+    expect(colors.slice(6)).toEqual(["var(--muted-foreground)", "var(--muted-foreground)"]);
   });
 
   it("never hands out chart-3, which the exercise-scoped charts own", () => {

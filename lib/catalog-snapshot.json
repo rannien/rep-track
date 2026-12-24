@@ -782,6 +782,60 @@
       "muscle_groups": ["lats", "upper back", "biceps"],
       "detail_url": "https://wwworkout.vercel.app/exercises/89",
       "video_url": "https://www.youtube.com/results?search_query=Standing+Cable+Row+form"
+    },
+    {
+      "id": "90",
+      "name": "Box Jumps",
+      "movement_pattern": "squat",
+      "mechanics": "compound",
+      "muscle_groups": ["quadriceps", "glutes", "calves"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/90",
+      "video_url": "https://www.youtube.com/results?search_query=Box+Jumps+form"
+    },
+    {
+      "id": "91",
+      "name": "Broad Jumps",
+      "movement_pattern": "bend",
+      "mechanics": "compound",
+      "muscle_groups": ["glutes", "hamstrings", "quadriceps", "calves"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/91",
+      "video_url": "https://www.youtube.com/results?search_query=Broad+Jumps+form"
+    },
+    {
+      "id": "92",
+      "name": "Trap Bar Deadlift",
+      "movement_pattern": "bend",
+      "mechanics": "compound",
+      "muscle_groups": ["quadriceps", "glutes", "hamstrings", "lower back"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/92",
+      "video_url": "https://www.youtube.com/results?search_query=Trap+Bar+Deadlift+form"
+    },
+    {
+      "id": "93",
+      "name": "Chest-Supported T-Bar Row",
+      "movement_pattern": "pull",
+      "mechanics": "compound",
+      "muscle_groups": ["upper back", "lats", "rear delts", "biceps"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/93",
+      "video_url": "https://www.youtube.com/results?search_query=Chest-Supported+T-Bar+Row+form"
+    },
+    {
+      "id": "94",
+      "name": "Machine Lateral Raise",
+      "movement_pattern": "push",
+      "mechanics": "isolation",
+      "muscle_groups": ["shoulders"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/94",
+      "video_url": "https://www.youtube.com/results?search_query=Machine+Lateral+Raise+form"
+    },
+    {
+      "id": "95",
+      "name": "Neutral-Grip Pull-Up",
+      "movement_pattern": "pull",
+      "mechanics": "compound",
+      "muscle_groups": ["lats", "biceps", "upper back"],
+      "detail_url": "https://wwworkout.vercel.app/exercises/95",
+      "video_url": "https://www.youtube.com/results?search_query=Neutral-Grip+Pull-Up+form"
     }
   ]
 }

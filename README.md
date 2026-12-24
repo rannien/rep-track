@@ -8,12 +8,14 @@ backend, no data leaving your device.
 
 ## Features
 
-- **Two built-in plans** — a barbell strength A/B (heavy low-rep compounds plus accessories) and
-  the original dumbbell hybrid A/B, both defined in code. Pick the active one under Settings →
-  Training plan; the choice is remembered per device and applies before the page paints. Each
+- **Three built-in plans** — the default athletic hybrid A/B (a jump to open each day, then
+  dumbbell, machine and bodyweight work), a barbell strength A/B (heavy low-rep compounds plus
+  accessories) and the original dumbbell hybrid A/B, all defined in code. Pick the active one
+  under Settings → Training plan; the choice is remembered per device and applies before the page
+  paints. Each
   exercise shows target sets × reps, muscles and movement type, with a form-video link and a link
   to its page in the [WWWorkout](https://wwworkout.vercel.app) exercise catalogue.
-  Switching plans moves nothing: History, Stats, Records and Compare read across both plans, so a
+  Switching plans moves nothing: History, Stats, Records and Compare read across every plan, so a
   non-active plan's exercises still count toward their real muscle groups.
 - **Planner** — build your own plans: training days, exercises picked from the WWWorkout
   catalogue (search by name, filter by muscle or movement), sets × reps. Start from scratch or a
@@ -88,11 +90,13 @@ the CI test path.
 ## Customizing the plan
 
 The workout plans are data, not UI. Each plan is one module —
+[lib/plan-athletic-hybrid.ts](lib/plan-athletic-hybrid.ts),
 [lib/plan-barbell-strength.ts](lib/plan-barbell-strength.ts),
 [lib/plan-dumbbell-hybrid.ts](lib/plan-dumbbell-hybrid.ts) — holding a `WorkoutDay[]`; edit one to
-change days, exercises, or targets (or build your own in the Planner, no code needed). To add a plan, write a third module, register it in
-[lib/plans.ts](lib/plans.ts), and add its selector pair to the reveal rule at the bottom of
-[app/globals.css](app/globals.css).
+change days, exercises, or targets (or build your own in the Planner, no code needed). To add a plan, write another module, register it in
+[lib/plans.ts](lib/plans.ts), add its selector pair to the reveal rule at the bottom of
+[app/globals.css](app/globals.css), and give its days chart colours (`DAY_COLOR_SLOTS` in
+[lib/workouts.ts](lib/workouts.ts) holds one validated slot per shipped day).
 
 Two identifiers are load-bearing:
 
@@ -100,7 +104,9 @@ Two identifiers are load-bearing:
   day id detaches every session already logged under it. Ids must also be unique across plans.
 - **Exercise names are the join key to logged history.** Renaming an exercise starts a fresh
   history for it; reusing a name across plans deliberately shares one history (which is why
-  Romanian Deadlift, Incline Dumbbell Press and Lat Pulldown appear in both plans).
+  Romanian Deadlift, Incline Dumbbell Press and Lat Pulldown appear in both the barbell and the
+  dumbbell plan, and Walking Lunges, Seated Arnold Press, Overhead Triceps Extension and Hammer
+  Curls in both the athletic and the dumbbell plan).
 - **Exercise names are also the join key to the [WWWorkout](https://wwworkout.vercel.app)
   catalogue.** Plan files only declare name, sets and reps; muscles, movement, the video link and
   the WWWorkout detail link come from the catalogue, so every plan exercise must exist there under

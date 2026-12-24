@@ -14,6 +14,27 @@ Notable user-facing changes to Rep Track. Dates are release days on `main`.
   ten plans per device.
 - **Backups now include your plans** (backup format v2). Importing merges them — the newer copy
   of a plan wins — and older backups still import as before.
+- **A third built-in plan, Athletic Hybrid** (Settings → Training plan), now the default.
+  **Power A** opens with box jumps, then walking lunges, flat dumbbell press, chest-supported
+  T-bar row, seated Arnold press, overhead triceps extension and machine lateral raise. **Power
+  B** opens with broad jumps, then trap bar deadlift, chest dips, neutral-grip pull-ups, dumbbell
+  pullover, hammer curls and seated hamstring curl. Leave the weight empty for jumps and
+  bodyweight sets. Walking Lunges, Seated Arnold Press, Overhead Triceps Extension and Hammer
+  Curls share their history, records and "last time" with the Dumbbell Hybrid plan. The new
+  exercises are in the WWWorkout catalogue too.
+- **A Christmas decoration in December**: a swaying tree by the plan title, a gift in the
+  footer, and a soft pine-green glow at the top of the page. It sits still when your device asks
+  for reduced motion.
+
+### Changed
+
+- **New default plan.** A device that never picked a plan in Settings now opens on Athletic
+  Hybrid instead of Barbell Strength. A device that did pick one keeps it, and nothing logged
+  moves.
+- **Day colours on the Stats session chart** now cover all three plans' days, with two new
+  colours, so no shipped day falls back to grey. The order is chosen so that neighbouring
+  colours stay apart for colour-blind and full-colour vision alike, which means some days of
+  non-active plans change colour.
 
 ## 2026-09-04
 

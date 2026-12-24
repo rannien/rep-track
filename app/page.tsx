@@ -46,6 +46,13 @@ export default async function Page() {
           >
             🦃
           </span>
+          <span
+            className="inline-block origin-bottom animate-tree-sway motion-reduce:animate-none"
+            aria-hidden="true"
+            data-season-only="christmas"
+          >
+            🎄
+          </span>
         </h1>
         {/* Plan-neutral: which plan is active is a per-device preference the
             server can't know, so the day and exercise counts live on each
