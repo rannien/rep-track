@@ -10,6 +10,7 @@
 // ships is not "off-plan", so switching must never demote its exercises to
 // the OTHER_MUSCLE bucket.
 
+import { athleticHybridDays } from "./plan-athletic-hybrid";
 import { barbellStrengthDays } from "./plan-barbell-strength";
 import { dumbbellHybridDays } from "./plan-dumbbell-hybrid";
 import type { CatalogExercise } from "./catalog";
@@ -24,7 +25,7 @@ import {
 
 export const PLAN_KEY = "rep-track-plan";
 
-export type BuiltInPlanId = "barbell-strength" | "dumbbell-hybrid";
+export type BuiltInPlanId = "athletic-hybrid" | "barbell-strength" | "dumbbell-hybrid";
 export type PlanId = BuiltInPlanId | CustomPlanId;
 
 export type PlanDefinition = {
@@ -40,6 +41,12 @@ export type BuiltInWorkoutPlan = WorkoutPlan & { id: BuiltInPlanId };
 
 export const planDefinitions: PlanDefinition[] = [
   {
+    id: "athletic-hybrid",
+    name: "Athletic Hybrid",
+    summary: "Jumps first, then moderate-rep dumbbell, machine and bodyweight work.",
+    days: athleticHybridDays,
+  },
+  {
     id: "barbell-strength",
     name: "Barbell Strength",
     summary: "Heavy low-rep barbell compounds, then accessory work.",
@@ -53,10 +60,8 @@ export const planDefinitions: PlanDefinition[] = [
   },
 ];
 
-// The plan a device with no stored preference gets. Deliberately the barbell
-// plan: it is the routine currently being run, and the dumbbell plan is one
-// tap away in /settings.
-export const DEFAULT_PLAN_ID: BuiltInPlanId = "barbell-strength";
+// The plan a device with no stored preference gets.
+export const DEFAULT_PLAN_ID: BuiltInPlanId = "athletic-hybrid";
 
 // Syntactic, like PLAN_INIT_SCRIPT (resolvePlanId checks existence). An array lookup,
 // never an object indexed by the raw string, so "__proto__" cannot resolve.

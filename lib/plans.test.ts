@@ -88,6 +88,11 @@ describe("resolvePlanId", () => {
     expect(resolvePlanId(CUSTOM_A, [{ id: CUSTOM_A }])).toBe(CUSTOM_A);
   });
 
+  it("gives a device with no stored preference the Athletic Hybrid plan", () => {
+    expect(DEFAULT_PLAN_ID).toBe("athletic-hybrid");
+    expect(resolvePlanId(parseStoredPlanId(null), [])).toBe("athletic-hybrid");
+  });
+
   it("passes a built-in id through", () => {
     expect(resolvePlanId("dumbbell-hybrid", [])).toBe("dumbbell-hybrid");
   });

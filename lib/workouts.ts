@@ -69,16 +69,16 @@ export function distinctDays(
   return distinct;
 }
 
-// Categorical slots available to day series, in palette order (that order is
-// the colorblind-safety mechanism — never reorder). chart-3 is reserved for
-// the exercise-scoped charts (ExerciseTotalsChart, ExerciseTrendChart,
-// MuscleTotalsChart), which leaves exactly four — the number of days the two
-// shipped plans have between them, so every known day gets its own hue.
-//
-// A third plan would exhaust this. That is the tipping point named in
-// CLAUDE.md: extend the CVD-validated palette in app/globals.css before
-// adding one, or accept that days past the fourth share the neutral.
-const DAY_COLOR_SLOTS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-4)", "var(--chart-5)"];
+// One hue per shipped day, in an order validated as an adjacent sequence (CVD and normal-vision
+// ΔE, light and dark) — never reorder. chart-3 is reserved for the exercise-scoped charts.
+const DAY_COLOR_SLOTS = [
+  "var(--chart-1)",
+  "var(--chart-2)",
+  "var(--chart-7)",
+  "var(--chart-4)",
+  "var(--chart-5)",
+  "var(--chart-6)",
+];
 
 // Days no plan knows — an imported backup, a retired id — are not a peer
 // category worth minting a hue for, so they read as de-emphasized rather than
